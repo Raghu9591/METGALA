@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Met Gala Experience</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#111;
+}
+
+.frame{
+  width:100%;
+  max-width:420px;
+  aspect-ratio:3/4;
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+}
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  transition:.7s ease;
+}
+
+.cta1 img, .cta2 img{
+  width:70%;
+  max-width:260px;
+  cursor:pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.cta1 img:active, .cta2 img:active{
+  transform:scale(0.88);
+  box-shadow:0 0 25px rgba(255,215,0,0.9);
+  filter:brightness(1.2);
+}
+
+.back-btn{
+  position:absolute;
+  top:12px;
+  left:12px;
+  color:#fff;
+  font-size:14px;
+  z-index:6;
+  background:none;
+  border:none;
+}
+
+.screen1{background:url('1.jpg') center/cover no-repeat;}
+.screen1.hidden{transform:translateX(-100%);opacity:0;}
+.cta1{position:absolute;bottom:8%;width:100%;text-align:center;}
+
+.screen2{background:url('Fram2_bg.jpg') center/cover no-repeat; transform:translateX(100%);}
+.screen2.active{transform:translateX(0);}
+
+.top-banner{
+  position:absolute;
+  top:5%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.logo-frame2 img{width:110px;}
+.outfit-title{width:70%;margin-top:25px;}
+
+.grid{position:absolute;top:35%;width:100%;padding:0 16px;}
+.row{display:flex;justify-content:space-between;margin-bottom:16px;}
+.row.center{justify-content:center;gap:16px;}
+
+.card{
+  width:30%;
+  aspect-ratio:1;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+  border:2px solid transparent;
+}
+.card img{width:80%;height:80%;object-fit:contain;}
+
+.card:active{transform:scale(0.9);}
+
+.card.selected{
+  transform:scale(1.05);
+  border:2px solid #ffd700;
+  box-shadow:0 0 20px rgba(255,215,0,0.7);
+}
+
+.screen3{background:url('Fram2_bg.jpg') center/cover no-repeat; transform:translateX(100%);}
+.screen3.active{transform:translateX(0);}
+
+.logo{position:absolute;top:5%;width:100%;text-align:center;}
+.logo img{width:110px;}
+
+.final-outfit{
+  position:absolute;
+  top:45%;left:50%;
+  transform:translate(-50%,-50%) scale(.7);
+  opacity:0;
+  transition:.5s;
+}
+.final-outfit.show{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+.final-outfit img{
+  width:90%;
+  max-width:300px;
+  border-radius:20px;
+}
+
+.cta2{position:absolute;bottom:8%;width:100%;text-align:center;}
+
+.screen4{background:url('Fram2_bg.jpg') center/cover no-repeat; transform:translateX(100%);}
+.screen4.active{transform:translateX(0);}
+
+.loader{
+  position:absolute;
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  width:40px;height:40px;
+  border:4px solid rgba(255,255,255,0.2);
+  border-top:4px solid #fff;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:translateX(-50%) rotate(360deg);}}
+
+.location-img{position:absolute;top:35%;width:100%;text-align:center;}
+.location-img img{width:80%;}
+
+.typewriter{
+  position:absolute;
+  bottom:25%;
+  width:100%;
+  text-align:center;
+  color:#fff;
+  font-size:18px;
+  padding:0 10px;
+}
+
+.glitch-overlay{
+  position:absolute;
+  width:100%;height:100%;
+  display:none;
+  opacity:0;
+  z-index:10;
+}
+.glitch-overlay img{width:100%;height:100%;object-fit:cover;}
+
+.screen5{transform:translateX(100%);opacity:0;}
+.screen5.active{transform:translateX(0);opacity:1;}
+
+.final-screen-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.screen6{
+  transform:translateX(100%);
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+.screen6.active{transform:translateX(0);}
+
+.frame6-bg{width:100%;height:100%;object-fit:cover;}
+
+.dim-overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+}
+
+.popup{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  opacity:0;
+  transition:all 0.4s ease;
+  z-index:15;
+}
+
+.popup img{
+  max-width:350px;
+  border-radius:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.popup.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+.popup-trigger{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:20;
+  cursor:pointer;
+}
+
+.screen6.blur .frame6-bg{
+  filter:blur(6px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+
+<!-- SCREEN 1 -->
+<div class="screen screen1 active" id="screen1">
+  <div class="cta1">
+    <img src="CTA1.png" onclick="navigateTo('screen2')">
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen screen2" id="screen2">
+ 
+
+  <div class="top-banner">
+    <div class="logo-frame2"><img src="rapido_logo.png"></div>
+    <img src="outfit_icons/outfit_select.png" class="outfit-title">
+  </div>
+
+  <div class="grid">
+    <div class="row">
+      <div class="card" onclick="selectOutfit('outfit_icons/outfit_zoom/outfit1_zoom.png', this)"><img src="outfit_icons/outfit1.png"></div>
+      <div class="card" onclick="selectOutfit('outfit_icons/outfit_zoom/outfit2_zoom.png', this)"><img src="outfit_icons/outfit2.png"></div>
+      <div class="card" onclick="selectOutfit('outfit_icons/outfit_zoom/outfit3_zoom.png', this)"><img src="outfit_icons/outfit3.png"></div>
+    </div>
+    <div class="row center">
+      <div class="card" onclick="selectOutfit('outfit_icons/outfit_zoom/outfit4_zoom.png', this)"><img src="outfit_icons/outfit4.png"></div>
+      <div class="card" onclick="selectOutfit('outfit_icons/outfit_zoom/outfit5_zoom.png', this)"><img src="outfit_icons/outfit5.png"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen screen3" id="screen3">
+ 
+
+  <div class="logo"><img src="rapido_logo.png"></div>
+
+  <div class="final-outfit" id="finalOutfit">
+    <img id="finalImg">
+  </div>
+
+  <div class="cta2">
+    <img src="CTA2.png" onclick="confirmOutfit()">
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen screen4" id="screen4">
+ 
+  <div class="logo"><img src="rapido_logo.png"></div>
+  <div class="loader"></div>
+
+  <div class="location-img">
+    <img src="frame_3_lu.png">
+  </div>
+
+  <div class="typewriter" id="typeText"></div>
+
+  <div class="glitch-overlay" id="glitchOverlay">
+    <img src="glitch.gif">
+  </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen screen5" id="screen5">
+ 
+  <img src="5.jpg" class="final-screen-img" onclick="navigateTo('screen6')" style="cursor:pointer;">
+</div>
+
+<!-- SCREEN 6 -->
+
+<div class="screen screen6" id="screen6">
+
+
+
+<img src="6.jpg" class="frame6-bg">
+
+
+
+<div class="popup-trigger" onclick="openPopupManually()"></div>
+
+<div class="popup" id="popup" onclick="event.stopPropagation()">
+  <a id="popupLink" href="#" target="_blank">
+    <img src="popup.jpg">
+  </a>
+</div>
+
+</div>
+
+<script>
+let historyStack = [];
+let popupOpened = false;
+let popupTimer = null;
+
+function navigateTo(nextId){
+  const current = document.querySelector(".screen.active");
+  if(current){
+    historyStack.push(current.id);
+    current.classList.remove("active");
+    if(current.id === "screen1") current.classList.add("hidden");
+  }
+  document.getElementById(nextId).classList.add("active");
+
+  // ✅ auto popup trigger when screen6 opens
+  if(nextId === "screen6"){
+    popupTimer = setTimeout(()=>{
+      openPopupManually();
+    },2500);
+  }
+}
+
+function goBack(){
+  if(historyStack.length === 0) return;
+  const current = document.querySelector(".screen.active");
+  if(current) current.classList.remove("active");
+
+  const prev = historyStack.pop();
+  const prevScreen = document.getElementById(prev);
+
+  if(prev === "screen1") prevScreen.classList.remove("hidden");
+  prevScreen.classList.add("active");
+}
+
+function selectOutfit(img, el){
+  document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+  el.classList.add("selected");
+
+  setTimeout(()=>{
+    navigateTo("screen3");
+    finalImg.src = img;
+    setTimeout(()=>finalOutfit.classList.add("show"),300);
+  },150);
+}
+
+function confirmOutfit(){
+  navigateTo("screen4");
+  startTypewriter();
+}
+
+function startTypewriter(){
+  const text = "The Metropolitan Museum of Art, New Yo";
+  let i = 0;
+  const el = document.getElementById("typeText");
+  el.innerHTML = "";
+
+  const typing = setInterval(()=>{
+    el.innerHTML += text.charAt(i);
+    i++;
+    if(i >= text.length){
+      clearInterval(typing);
+      setTimeout(showGlitch, 1000);
+    }
+  },50);
+}
+
+function showGlitch(){
+  const glitch = document.getElementById("glitchOverlay");
+  glitch.style.display = "block";
+  glitch.style.opacity = "1";
+
+  setTimeout(()=>{ glitch.style.opacity = "0"; },250);
+
+  setTimeout(()=>{
+    glitch.style.display = "none";
+    navigateTo("screen5");
+
+    setTimeout(()=>{
+      navigateTo("screen6");
+    },2600);
+  },350);
+}
+
+function openPopupManually(){
+  if(popupOpened) return;
+
+  popupOpened = true;
+
+  if(popupTimer){
+    clearTimeout(popupTimer);
+  }
+
+  const popup = document.getElementById("popup");
+  const screen6 = document.getElementById("screen6");
+  const link = document.getElementById("popupLink");
+  const trigger = document.querySelector(".popup-trigger"); // ✅ added
+
+  // ✅ hide trigger after popup opens
+  if(trigger){
+    trigger.style.display = "none";
+  }
+
+  popup.classList.add("show");
+  screen6.classList.add("blur");
+
+  link.style.pointerEvents = "none";
+  link.href = "#";
+
+  setTimeout(()=>{
+    link.href = "https://rapido.onelink.me/2197216430/y3ih2jng";
+    link.style.pointerEvents = "auto";
+  },400);
+}
+</script>
+
+</body>
+</html>
